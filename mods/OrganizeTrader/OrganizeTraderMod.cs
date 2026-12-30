@@ -12,6 +12,7 @@ public sealed class OrganizeTraderMod : IMod
 {
     public void Initialize(ModContext context)
     {
+        context.AddTranslations("MeitouRussian");
         // The settings, the captions and the presets in the game's language, from the installed fork's catalogues.
         if (OriginalFolder.Find(context) is { } original) context.AddTranslations("organize_the_trader", original);
 

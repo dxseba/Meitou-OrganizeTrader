@@ -1,0 +1,99 @@
+msgid ""
+msgstr ""
+"Language: ru_RU\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "reading an override source's owner"
+msgstr "Чтение владельца источника оверрайда"
+
+msgid "By name"
+msgstr "По названию"
+
+msgid "Unit price"
+msgstr "Цена за единицу"
+
+msgid "Stack value"
+msgstr "Стоимость стопки"
+
+msgid "Unit weight"
+msgstr "Вес единицы"
+
+msgid "Stack weight"
+msgstr "Вес стопки"
+
+msgid "Price / weight"
+msgstr "Цена/вес"
+
+
+msgid "Center"
+msgstr "Центр"
+
+
+msgid "Search items..."
+msgstr "Поисковые пункты..."
+
+msgid "Sort"
+msgstr "сортировать"
+
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "Enable Organize the Trader search controls"
+msgstr "Позволяет организовать контроль поиска трейдера"
+
+msgid "Show entry count"
+msgstr "Показывать число записей"
+
+msgid "Show visible and total entry counts in the search bar"
+msgstr "Показать видимые и общие показатели входа в строке поиска"
+
+msgid "Show quantity count"
+msgstr "Показать количество"
+
+msgid "Show visible stack quantity in the search bar"
+msgstr "Показать видимое количество стека в строке поиска"
+
+msgid "Show clear button"
+msgstr "Показывать кнопку очистки"
+
+msgid "Show the clear button inside the search bar"
+msgstr "Покажите четкую кнопку внутри панели поиска"
+
+msgid "Auto-focus search"
+msgstr "Сразу переходить к поиску"
+
+msgid "Focus the trader search input automatically when controls are injected"
+msgstr "Сосредоточьте ввод поиска трейдера автоматически, когда вводятся элементы управления"
+
+msgid "Search field width"
+msgstr "Ширина поля поиска"
+
+msgid "Preferred search field width in pixels. Readable text takes priority; narrow windows use separate rows."
+msgstr "Предпочтительная ширина поля поиска в пикселях. Читаемый текст имеет приоритет; узкие окна используют отдельные строки."
+
+msgid "Sort list width"
+msgstr "Ширина сортировки"
+
+msgid "Preferred sort list width in pixels. 0 fits its translated items. Narrow windows use separate rows."
+msgstr "Предпочтительная ширина списка сортировки в пикселях. 0 соответствует его переведенным элементам. Узкие окна используют отдельные строки."
+
+msgid "Deal balance"
+msgstr "Баланс сделки"
+
+msgid "Show the current deal balance at the centre of the trader header (plus - gain, minus - cost)."
+msgstr "Показать текущий баланс сделки в центре заголовка трейдера (плюс - прибыль, минус - стоимость)."
+
+msgid "Debug logging"
+msgstr "Отладочный журнал"
+
+msgid "Write detailed logs to the game's log"
+msgstr "Напишите подробные журналы в журнал игры"
+
+msgid "Deal"
+msgstr "Сделка"
+
+msgid "Player"
+msgstr "Игрок"
+
+msgid "Trader"
+msgstr "Торговец"
