@@ -44,6 +44,7 @@ sealed class TraderUi(ModContext mod, TraderSettings settings, TraderState state
         registration.AddScreenOverrides(Screen, "datapanel", c => Capture(c, r => _rects.Money = r));
         registration.AddScreenOverrides(Screen, "scrollview_backpack_content", c => Capture(c, r => _rects.View = r));
         registration.AddScreenOverrides(Screen, "ArrangeButton", Arrange);
+        registration.AddScreenOverrides(Screen, "restock-box", c => Capture(c, r => _rects.Restock = r));
         registration.AddScreenOverrides(Screen, "datapanel-*", MoneyLine);
         registration.AddScreenOverrides(Screen, "backpack_content", Grid);
         // One source per cell part, as a source is asked for at most 512 widgets a frame: the background, picture, charge bar and the item's text
@@ -134,7 +135,7 @@ sealed class TraderUi(ModContext mod, TraderSettings settings, TraderState state
     {
         if (!state.Active || context.Snapshot.Trade is not { } trade || _controls is null)
         {
-            Patches.Shorten = 0;
+            Patches.CutTop = Patches.CutBottom = 0;
             return null;
         }
 
@@ -177,7 +178,7 @@ sealed class TraderUi(ModContext mod, TraderSettings settings, TraderState state
 /// </summary>
 sealed class TraderRects
 {
-    public UiRect? Content, Money, View, Arrange;
+    public UiRect? Content, Money, View, Arrange, Restock;
 
     /// <summary>
     /// A new frame's arrangement: <c>Content</c> (asked first), the others forgotten until they are asked.
@@ -185,6 +186,6 @@ sealed class TraderRects
     public void Start(UiRect content)
     {
         Content = content;
-        Money = View = Arrange = null;
+        Money = View = Arrange = Restock = null;
     }
 }
