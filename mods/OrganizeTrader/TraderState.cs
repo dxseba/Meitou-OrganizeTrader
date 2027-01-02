@@ -49,7 +49,7 @@ sealed class TraderState(ModContext mod, TraderSettings settings)
         {
             _trader = CharacterId.None;
             ListOpen = false;
-            Patches.Shorten = 0;
+            Patches.CutTop = Patches.CutBottom = 0;
             return;
         }
 

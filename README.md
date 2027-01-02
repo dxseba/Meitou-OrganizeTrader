@@ -9,12 +9,14 @@
 Port of *Organize the Trader (MCM fork)* (workshop 3813852189, LEOPARD's fork of Emkej8's original, Nexus 1886; GPLv3), rebuilt from the
 fork's DLL (Ghidra decompile), README, Workshop description, `mod-config.defaults.json` and `.mo` catalogues.
 
-- **Search** in the trade window's bottom row, where ARRANGE was (ARRANGE is hidden while the controls show): the query box ("Search
-  items...", an `x` clear button inside), then the counter `{shown} / {listed} | {shown units}`. The stock grid shows only the items whose name
-  contains the query, packed from its top-left without gaps; a blueprint also matches on its research's name and the names of what it unlocks,
-  and a query starting `b:` keeps blueprints only.
+- **Search** in the trade window's bottom row, where ARRANGE was, or, in the Meitou interface (ARRANGE beside the money box), in a row of its
+  own between the header and the stock (ARRANGE is hidden while the controls show): the query box ("Search
+  items...", an `x` clear button inside; framed, the frame bright and the hint gone while it has the keys), then the counter
+  `{shown} / {listed} | {shown units}`. The stock grid shows only the items whose name contains the query, packed from its
+  top-left without gaps; a blueprint also matches on its research's name and the names of what it unlocks, and a query starting `b:` keeps
+  blueprints only.
 - **Sort** at the row's right: "Sort", the preset list (Default, By name, Unit price, Stack value, Unit weight, Stack weight, Price / weight;
-  opens upward, Esc closes it) and the direction button (`^` ascending, the default; `v` descending). A preset packs the shown items in its
+  opens over the stock, Esc closes it) and the direction button (`^` ascending, the default; `v` descending). A preset packs the shown items in its
   order (ties in the trader's order); Default keeps the trader's layout (with a query: the trader's order, packed).
 - **Items moved, as the original**: each change of the query or sort sends `OrganizeStock` (the stock's order: the shown items in their order,
   then the hidden ones largest first) and the game's own `ArrangeStock`; `StockOrderSystem` (`SystemAnchor.Before(StandardParts.Trade)`, an
@@ -24,10 +26,12 @@ fork's DLL (Ghidra decompile), README, Workshop description, `mod-config.default
   shown items do not fit the grid the matches stay where they lie (the original's "search packing skipped"). Prices, money and trade rules
   are unchanged.
 - **Header**: "Trader: c.N" in the money plate (in place of the native "Money:" line), "Deal: ..." centred (the trader's money when the window
-  opened less its money now: a gain in Good #a8b774 with `+`, a cost in Bad #59231a with `-`) and "Player: c.N" at the right.
+  opened less its money now: a gain in Good #a8b774 with `+`, a cost in Bad #59231a with `-`) and "Player: c.N" at the right. Where they
+  do not fit side by side, or the client shows its "Restock in:" box (servers with daily restock), the deal (at the left) and the player's money
+  go on a row of their own under the header.
 - **Layout**: the box takes Search field width (shrunk to fit, at least 120); the preset button Sort list width, or its longest translated
-  preset; a row too short drops the "Sort" caption, then puts the sort on a row of its own just above, the stock's scroll view shortened to
-  end 2 px above it (Harmony postfix, from the next frame).
+  preset; a row too short drops the "Sort" caption, then puts the sort on a second row on the stock's side. The stock's scroll view is
+  shortened to make room for a second row under it and for every row above it (Harmony postfix, from the next frame).
 - **Keys**: Ctrl+F or / while the window shows puts the cursor in the box; Ctrl+Shift+F8 turns the controls off and on for the session (left to
   the game and other mods). Auto-focus puts the cursor in the box when a trade window opens. A new trade starts with an empty query and a new deal.
 - **Settings** (Settings, Mods page, the fork's MCM page and order): Enabled, Show entry count, Show quantity count, Show clear button,
@@ -35,11 +39,13 @@ fork's DLL (Ghidra decompile), README, Workshop description, `mod-config.default
 - **Translations**: `context.AddTranslations("organize_the_trader", <installed fork>)` reads the fork's catalogue (en_GB, ru_RU, zh_CN; e.g.
   English "Sort" shows "Sort by", "By name" shows "Name"); nothing of it is shipped. The fork is the required item.
 - **Hooks**: `UiRegistration.AddScreenOverrides("trader", ...)` (rectangles of `Content`, `datapanel`, `scrollview_backpack_content`,
-  `ArrangeButton`; the `datapanel-*` money line and ARRANGE hidden; `trade-item-*` cell parts moved or hidden), `AddScreenControls("trader",
-  "Content", Inside)`, `AddKeyInput`, `AddFrame` (the open trade, the deal's start), `AddSystem` (`StockOrderSystem`, the arrange filter).
-- Harmony: `Meitou.Game.Ui.TradeWindows.BindTraderGeometry` (postfix: shortens `scrollview_backpack_content` for a second row) and
+  `ArrangeButton`, `restock-box`; the `datapanel-*` money line and ARRANGE hidden; `trade-item-*` cell parts moved or hidden),
+  `AddScreenControls("trader", "Content", Inside)`, `AddKeyInput`, `AddFrame` (the open trade, the deal's start),
+  `AddSystem` (`StockOrderSystem`, the arrange filter).
+- Harmony: `Meitou.Game.Ui.TradeWindows.BindTraderGeometry` (postfix: shortens `scrollview_backpack_content` for the controls' rows),
   `Meitou.Game.Ui.ScreenOverrides.Ask` (transpiler: its 512-widget cap becomes 8192 for this mod's own override sources only, every other
-  source keeps 512). Both checked with a scratch program against the built `MeitouClient.dll` (one 512 constant; both patches apply). A fault
+  source keeps 512) and `Meitou.Game.Ui.MyGuiScreenHost.ArrangeOverlayEdits` (postfix: whether the query box has the keys). The first two
+  checked with a scratch program against the built `MeitouClient.dll` (one 512 constant; both patches apply). A fault
   keeps the engine's behaviour, logged once.
 
 ## Facts
